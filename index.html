@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#176b5b" />
+    <meta name="description" content="تطبيق شخصي بسيط لإدارة المواعيد" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icons/app-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>مواعيدي</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">منظّمك الشخصي</p>
+          <h1>مواعيدي</h1>
+        </div>
+        <button class="add-button" id="open-add" type="button" aria-label="إضافة موعد جديد">
+          <span aria-hidden="true">+</span>
+          موعد جديد
+        </button>
+      </header>
+
+      <section class="today-card" aria-label="تاريخ اليوم">
+        <img class="today-illustration" src="icons/app-icon.svg" alt="" />
+        <div>
+          <p>اليوم</p>
+          <strong id="today-date"></strong>
+        </div>
+      </section>
+
+      <section aria-labelledby="upcoming-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="upcoming-title">المواعيد القادمة</h2>
+            <p id="appointment-count" aria-live="polite"></p>
+          </div>
+        </div>
+        <div id="appointments" class="appointments" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <dialog id="appointment-dialog" aria-labelledby="dialog-title">
+      <form id="appointment-form" method="dialog" novalidate>
+        <div class="dialog-header">
+          <h2 id="dialog-title">إضافة موعد</h2>
+          <button class="icon-button" id="close-dialog" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <input id="appointment-id" type="hidden" />
+        <label>
+          عنوان الموعد <span class="required">*</span>
+          <input id="title" name="title" type="text" maxlength="80" placeholder="مثال: زيارة الطبيب" required autocomplete="off" />
+        </label>
+        <label>
+          الوصف <span class="optional">اختياري</span>
+          <textarea id="description" name="description" rows="3" maxlength="300" placeholder="أي تفاصيل تود تذكّرها"></textarea>
+        </label>
+        <div class="two-columns">
+          <label>
+            التاريخ <span class="required">*</span>
+            <input id="date" name="date" type="date" required />
+          </label>
+          <label>
+            الوقت <span class="required">*</span>
+            <input id="time" name="time" type="time" required />
+          </label>
+        </div>
+        <label>
+          التصنيف
+          <select id="category" name="category">
+            <option value="شخصي">شخصي</option>
+            <option value="عمل">عمل</option>
+            <option value="صحة">صحة</option>
+            <option value="عائلة">عائلة</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </label>
+        <p id="form-error" class="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button id="delete-button" class="delete-button" type="button" hidden>حذف الموعد</button>
+          <span class="action-spacer"></span>
+          <button class="secondary-button" id="cancel-button" type="button">إلغاء</button>
+          <button class="primary-button" type="submit">حفظ الموعد</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="appointment-template">
+      <article class="appointment-card">
+        <div class="card-main">
+          <div class="category-dot" aria-hidden="true"></div>
+          <div class="appointment-info">
+            <div class="card-title-row">
+              <h3></h3>
+              <span class="category"></span>
+            </div>
+            <p class="date-time"></p>
+            <p class="description" hidden></p>
+          </div>
+          <button class="edit-button" type="button" aria-label="تعديل الموعد">تعديل</button>
+        </div>
+        <div class="countdown"></div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
